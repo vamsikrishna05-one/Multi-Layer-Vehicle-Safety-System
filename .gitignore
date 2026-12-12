@@ -1,0 +1,23 @@
+# Secrets and local configuration
+secrets.h
+credentials.h
+.env
+.env.*
+*.key
+*.pem
+
+# Build outputs
+build/
+dist/
+.pio/
+.vscode/
+*.o
+*.elf
+*.hex
+*.bin
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
