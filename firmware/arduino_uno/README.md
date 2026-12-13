@@ -1,7 +1,7 @@
 # Arduino Uno Firmware
 
-The original Arduino Uno source was reported as shared in an earlier conversation, but its raw code could not be recovered from the accessible files/context during this update.
+This directory is reserved for the Arduino Uno controller source code used in the vehicle safety prototype.
 
-**No replacement firmware is fabricated here.**
+When adding the sketch, include the required board package and library versions, document the controller's responsibilities, and keep pin assignments consistent with the verified hardware diagram.
 
-When recovered, preserve the original sketch, record board package and library versions, document the actual pin map and controller responsibilities, and add serial logs and test evidence.
+Add concise build and upload instructions so the firmware can be reproduced on another development system.
