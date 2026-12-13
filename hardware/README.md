@@ -1,7 +1,13 @@
 # Hardware Documentation
 
-No verified circuit diagram or complete pin map is currently available in the recovered project files. Do not infer wiring from the component list.
+This directory contains hardware documentation for the Multi-Layer Vehicle Safety System.
 
-Add the original circuit diagram when recovered. Complete the pin-mapping CSV from the actual prototype or source code.
+## Included
 
-Before powering the build, verify module supply requirements, ESP32 3.3 V logic compatibility, GSM peak-current needs, common-ground requirements, and proper drivers/protection for inductive loads.
+- `pin-mapping-template.csv` — structured template for recording controller pins, connected modules, signal types and voltage levels.
+
+## Hardware verification
+
+Complete the pin map from the assembled prototype and verify it against the controller firmware before wiring or testing. The final circuit diagram should identify power rails, common grounds, signal connections, actuator drivers and protection components.
+
+Check ESP32 3.3 V logic compatibility, GSM module peak-current requirements, sensor supply limits and suitable driver circuits for inductive loads before powering the system.
