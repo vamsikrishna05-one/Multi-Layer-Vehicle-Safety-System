@@ -1,0 +1,3 @@
+controller,component,signal,pin_or_bus,voltage_level,notes,verified
+Arduino Uno,,,,,,no
+ESP32-WROOM,,,,,,no
