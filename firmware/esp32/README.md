@@ -1,7 +1,7 @@
 # ESP32-WROOM Firmware
 
-The original ESP32 source was reported as shared in an earlier conversation, but its raw code could not be recovered from the accessible files/context during this update.
+This directory is reserved for the ESP32-WROOM controller source code used in the vehicle safety prototype.
 
-**No replacement firmware is fabricated here.**
+When adding the firmware, document the board package, required libraries, sensor interfaces and IoT configuration. Keep credentials outside the repository by using placeholders or a separate local configuration file.
 
-When recovered, preserve the original project structure, record board package and library versions, document Blynk/GPS/GSM configuration using placeholders, and never commit Wi-Fi credentials, tokens or personal phone numbers.
+Include build, upload and connection instructions so the firmware can be reproduced safely.
