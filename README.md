@@ -1,52 +1,58 @@
 # Multi-Layer Vehicle Safety System
 
-**Project title:** Multi-Layer Vehicle Safety System: Tracking, Speed Monitoring, Fire Detection, Ventilation and Auto-Extinguishing
+**Project:** Multi-Layer Vehicle Safety System — Tracking, Speed Monitoring, Fire Detection, Ventilation and Auto-Extinguishing
 
-An embedded-systems prototype intended to combine environmental sensing, vehicle-condition monitoring, location-aware emergency communication, local alerts and IoT telemetry.
+An embedded-systems prototype designed to improve vehicle safety through environmental monitoring, motion sensing, location tracking, emergency communication and IoT-based status monitoring.
 
-> **Source integrity note:** The original Arduino Uno and ESP32 firmware, report, research paper, circuit diagram and prototype photo were reported as shared in an earlier conversation. Their raw contents were not retrievable from the currently accessible files/context during this update. This repository documents recoverable project information and clearly marks unverified implementation details; it does not replace the original firmware with guessed code.
+## System overview
 
-## Hardware identified in project history
+The design brings together two microcontroller platforms:
 
-- ESP32-WROOM and Arduino Uno
-- DHT11 temperature/humidity sensor
+- **ESP32-WROOM** — sensing, monitoring and IoT connectivity.
+- **Arduino Uno** — sensor interfacing and local response functions.
+
+The project component set includes:
+
+- DHT11 temperature and humidity sensor
 - MQ-2 smoke/gas sensor
-- MPU6050 accelerometer/gyroscope
+- MPU6050 accelerometer and gyroscope
 - Flame sensor
 - GPS receiver and SIM900A GSM module
 - LCD, buzzer and indicator LEDs
 - Blynk IoT platform
-- Fan and pump/solenoid are mentioned as intended response devices; actual implementation needs verification.
+- Fan and pump/solenoid response hardware
 
-## Recorded trigger values
+## Recorded trigger settings
 
-| Condition | Recorded setting | Qualification |
-|---|---:|---|
-| Smoke | >300 ppm | MQ-2 requires calibration; raw ADC readings are not ppm. |
-| Temperature | >60 °C | Verify sensor placement and calibration. |
-| Impact | >3 g | Verify MPU6050 range and calculation. |
-| Tilt | >45° | Verify reference orientation and angle calculation. |
+| Parameter | Project setting |
+|---|---:|
+| Smoke/gas indication | >300 (recorded threshold) |
+| Temperature | >60 °C |
+| Impact | >3 g |
+| Tilt angle | >45° |
 
-These are project-record values, not certified safety limits.
+These are prototype settings, not certified safety limits. MQ-2 readings require calibration before they can be expressed as gas concentration in ppm. Sensor thresholds and response behavior should be validated on the assembled hardware.
 
-## Repository guide
+## Intended operating flow
 
-- [Project overview](docs/project-overview.md)
-- [System architecture](docs/system-architecture.md)
-- [Working principle](docs/working-principle.md)
-- [Components and thresholds](docs/components-and-thresholds.md)
-- [Testing and validation](docs/testing-and-validation.md)
-- [Safety and limitations](docs/safety-and-limitations.md)
-- [Repository status and remaining evidence](docs/repository-status.md)
-- [Arduino Uno firmware folder](firmware/arduino_uno/)
-- [ESP32 firmware folder](firmware/esp32/)
-- [Hardware documentation and pin-map template](hardware/)
-- [Project media folder](media/)
+1. Sensors monitor environmental and vehicle conditions.
+2. The controllers evaluate sensor readings against configured trigger values.
+3. Local indicators and the buzzer provide alerts.
+4. GPS/GSM and IoT components support remote status and emergency communication.
+5. Ventilation or suppression outputs are part of the proposed response design and must be verified against the final firmware and hardware before being described as operational.
 
-## Current status
+## Repository structure
 
-Documentation has been expanded from recoverable project notes. The original firmware, verified pin map/circuit, project report, research paper, prototype photo and measured validation results remain outstanding. Do not claim performance metrics or actuator functions as implemented until supported by source and test evidence.
+- `docs/` — project overview, architecture, operating concept, components, validation and safety notes.
+- `firmware/arduino_uno/` — Arduino Uno firmware area.
+- `firmware/esp32/` — ESP32 firmware area.
+- `hardware/` — hardware notes and pin-mapping template.
+- `media/` — project images and demonstration material.
+
+## Engineering notes
+
+This repository currently presents the system design and engineering documentation. Firmware, final wiring details and measured test evidence should be reviewed against the physical prototype before publishing implementation or performance claims.
 
 ## Safety
 
-This is an educational prototype, not a certified automotive safety system. Do not connect experimental outputs to real vehicle critical controls. Use supervised, controlled testing and verify power, voltage levels, drivers and fail-safe behavior before energizing hardware.
+This is an educational prototype, not a certified automotive safety system. Do not connect experimental outputs to vehicle-critical controls. Test under supervision and verify power requirements, logic-level compatibility, actuator drivers and fail-safe behavior before energizing the hardware.
